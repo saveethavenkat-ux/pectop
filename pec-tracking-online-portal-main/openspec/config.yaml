@@ -1,0 +1,41 @@
+schema: spec-driven
+
+# Project context
+context: |
+  Architecture: Simplified single-domain fullstack portal
+  Backend: NestJS (TypeScript, ESM) located in app/backend
+    - Database: PostgreSQL (Prisma ORM)
+    - Auth: JWT with RBAC (ADMIN, PRINCIPAL, HOD, CLASS_COORDINATOR, MENTOR, FACULTY, STUDENT, PARENT)
+    - Completed Modules:
+      - AuthModule (clean JWT auth & role guards)
+      - StudentModule (Cover, Inside Cover, Pages 1 & 2)
+      - AcademicModule (Page C Top Half, classes, subjects, marks, attendance, university results, arrears)
+      - MentoringModule (Allocation, Pages A, B, C Counseling Sessions, Page D 4-tier sign-off chain)
+      - EndProgramModule (Page 35 8-semester summary, mini-projects, placements, exit contacts, graduation sign-off)
+  Frontend: React 19, TypeScript, Vite 8, Zustand 5, Tailwind CSS v4 (@tailwindcss/vite) located in app/frontend
+    - Completed Views:
+      - 1-click test role authentication switcher across all 8 roles
+      - Role Dashboards (Mentor mentee roster, Faculty mark entry grid, Leadership approval queues)
+      - Digital Booklet Viewer:
+        - Cover & Inside Cover (Student & Parents photos, personal details)
+        - Page 1 (Family socio-economic profile, 10th & 12th academic history)
+        - Page 2 (Career ambition, living style, SWOT analysis, sports)
+        - Semester Tracker (Sem 1-8): Page A reflections, Page B routine chart, Page C academic scorecard & 5 counseling sessions, Page D 4-tier sign-off chain
+        - Page 35 Program Exit (8-semester summary, mini-projects, placements, alumni contact, graduation clearance)
+  Legacy / Backup:
+    - Previous multi-service Java Spring Boot backend backed up in app/backend-backup
+    - Previous multi-domain micro-frontend Vite setup backed up in app/frontend-backup
+  Deployment Target:
+    - Frontend: Vercel (React 19 Vite SPA with client-side rewrites, VITE_API_URL pointing to Render backend)
+    - Backend: Render (NestJS ESM Web Service with health check at /health and transparent /api prefixing)
+    - Database & Storage: Supabase (PostgreSQL with Supavisor connection pooler + Supabase Storage buckets 'pectop-media' and 'student-photos')
+    - Supabase CI/CD: GitHub Actions workflow (.github/workflows/deploy-supabase.yml) deploying schema DDL, storage buckets, RLS policies, and seed data
+    - Frontend & Backend CD: Handled independently by Vercel and Render Git integrations
+
+# Per-artifact rules
+rules:
+  proposal:
+    - Keep proposals under 500 words
+    - Always include a "Non-goals" section
+  tasks:
+    - Break tasks into chunks of max 2 hours

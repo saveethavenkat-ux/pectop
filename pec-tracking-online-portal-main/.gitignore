@@ -1,0 +1,71 @@
+# Environments and credentials
+.env
+.env.*
+!.env.example
+*.local
+
+# Dependencies
+node_modules/
+/.pnp
+.pnp.js
+
+# Build Outputs
+dist/
+dist-ssr/
+build/
+target/
+.output/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Database & Storage
+postgres_data/
+
+# Knowledge Graph & Local Generated Tool Artifacts
+graphify-out/
+*.tsbuildinfo
+
+# IDE & OS Files
+.DS_Store
+.idea/
+*.iws
+*.iml
+*.ipr
+.vscode/
+!.vscode/extensions.json
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Maven / Java (Legacy services & tooling)
+.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+# NetBeans
+/nbproject/private/
+/nbbuild/
+/nbdist/
+/.nb-gradle/
+
+# Gemini Antigravity
+.gemini/*
+
+# Misc
+img-ref/
